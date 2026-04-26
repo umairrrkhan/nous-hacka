@@ -1,0 +1,295 @@
+:root {
+    --metal-dark: #1a1a1a;
+    --metal-medium: #333333;
+    --metal-light: #4d4d4d;
+    --volt-green: #4AFB08;
+    --volt-glow: rgba(74, 251, 8, 0.4);
+    --h2o-blue: #00d2ff;
+    --sun-yellow: #f9d423;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+}
+
+.orbitron { font-family: 'Orbitron', sans-serif; }
+.mono { font-family: 'Share Tech Mono', monospace; }
+
+.glow-text {
+    color: var(--volt-green);
+    text-shadow: 0 0 10px var(--volt-glow);
+}
+
+/* --- VAULT OVERLAY --- */
+#vault-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    transition: opacity 1s ease-in-out;
+}
+
+.door-left, .door-right {
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(circle at center, #333 0%, #111 100%);
+    border: 5px solid #222;
+    position: relative;
+    transition: transform 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+}
+
+.door-left { border-right: 2px solid #444; }
+.door-right { border-left: 2px solid #444; }
+
+#vault-overlay.open .door-left { transform: translateX(-100%); }
+#vault-overlay.open .door-right { transform: translateX(100%); }
+#vault-overlay.open { pointer-events: none; opacity: 0; }
+
+/* Vault Handle & Mechanism */
+.vault-mechanism {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1010;
+    transition: all 1s ease-in-out;
+}
+
+#vault-overlay.open .vault-mechanism {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.vault-handle-container {
+    width: 200px;
+    height: 200px;
+    background: #222;
+    border: 8px solid #444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(0,0,0,1), inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.vault-handle {
+    width: 150px;
+    height: 150px;
+    background: #333;
+    border: 4px solid #555;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    transition: transform 1s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+.vault-handle:hover {
+    border-color: var(--volt-green);
+    box-shadow: 0 0 15px var(--volt-glow);
+}
+
+.handle-bar {
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    background: #444;
+    top: calc(50% - 10px);
+    border-radius: 10px;
+}
+
+.rotate-90 { transform: rotate(90deg); }
+
+.handle-center {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #222;
+    border: 2px solid #666;
+    border-radius: 50%;
+    top: calc(50% - 30px);
+    left: calc(50% - 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    color: #888;
+}
+
+.blink { animation: blink 1.5s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Bolts */
+.bolt {
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background: #333;
+    border: 2px solid #555;
+    z-index: 1005;
+    transition: transform 0.5s ease-in;
+}
+
+.bolt-tl { top: 10%; left: 45%; transform: translateX(-100%); }
+.bolt-tr { top: 10%; right: 45%; transform: translateX(100%); }
+.bolt-bl { bottom: 10%; left: 45%; transform: translateX(-100%); }
+.bolt-br { bottom: 10%; right: 45%; transform: translateX(100%); }
+
+#vault-overlay.unlocking .bolt-tl, #vault-overlay.unlocking .bolt-bl { transform: translateX(-200%); }
+#vault-overlay.unlocking .bolt-tr, #vault-overlay.unlocking .bolt-br { transform: translateX(200%); }
+
+/* --- DASHBOARD UI --- */
+.mech-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    border: 2px solid #333;
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.mech-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--volt-green);
+    box-shadow: 0 0 10px var(--volt-glow);
+}
+
+.card-header-mech {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: #888;
+    border-bottom: 1px solid #333;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Piston Styles */
+.piston-container {
+    height: 200px;
+    display: flex;
+    justify-content: center;
+}
+
+.piston-sleeve {
+    width: 60px;
+    height: 100%;
+    background: #222;
+    border: 3px solid #444;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.piston-fluid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.h2o-fluid { 
+    background: linear-gradient(to top, #005177, #00d2ff); 
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+.nutrient-fluid {
+    background: linear-gradient(to top, #1b4d00, var(--volt-green));
+    box-shadow: 0 0 20px var(--volt-glow);
+}
+
+.piston-head {
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background: #666;
+    border-top: 3px solid #888;
+    border-bottom: 3px solid #444;
+    z-index: 2;
+    transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dial Styles */
+.dial-container {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dial {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #222 60%, #111 100%);
+    border: 5px solid #444;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset 0 0 20px black;
+}
+
+.dial-center {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #666;
+    border-radius: 50%;
+    top: calc(50% - 10px);
+    left: calc(50% - 10px);
+}
+
+.dial-needle {
+    position: absolute;
+    width: 2px;
+    height: 60px;
+    background: #ff4d4d;
+    left: calc(50% - 1px);
+    bottom: 50%;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease-out;
+    box-shadow: 0 0 5px red;
+}
+
+/* Terminal Log */
+.terminal-output {
+    background: rgba(0,0,0,0.5);
+    height: 150px;
+    overflow-y: auto;
+    border: 1px solid #222;
+    color: var(--volt-green);
+    scrollbar-width: none;
+}
+.terminal-output::-webkit-scrollbar { display: none; }
+
+/* Gears */
+.gear {
+    position: fixed;
+    background: url('https://cdn-icons-png.flaticon.com/512/3524/3524659.png');
+    background-size: contain;
+    opacity: 0.1;
+    filter: invert(1);
+    z-index: -1;
+    animation: rotate 10s linear infinite;
+}
+
+.gear-large { width: 400px; height: 400px; bottom: -100px; right: -100px; }
+.gear-medium { width: 200px; height: 200px; bottom: 100px; right: 200px; animation-direction: reverse; }
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Animations for Opening */
+.piston-move { animation: pistonShake 2s infinite ease-in-out; }
+@keyframes pistonShake { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volt Dashboard | Plant Life Support</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Orbitron for mechanical feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-light overflow-hidden">
+
+    <!-- VAULT OVERLAY -->
+    <div id="vault-overlay">
+        <div class="door-left"></div>
+        <div class="door-right"></div>
+        
+        <div class="vault-mechanism">
+            <div class="vault-handle-container">
+                <div class="vault-handle" id="main-handle">
+                    <div class="handle-bar"></div>
+                    <div class="handle-bar rotate-90"></div>
+                    <div class="handle-center">VOLT</div>
+                </div>
+            </div>
+            <div class="vault-status mt-3 text-center">
+                <p class="status-text blink">SYSTEM LOCKED</p>
+                <button class="btn btn-outline-success mt-2" id="btn-unlock">INITIATE UNLOCK</button>
+            </div>
+        </div>
+        
+        <!-- Mechanical Bolts -->
+        <div class="bolt bolt-tl"></div>
+        <div class="bolt bolt-tr"></div>
+        <div class="bolt bolt-bl"></div>
+        <div class="bolt bolt-br"></div>
+    </div>
+
+    <!-- MAIN DASHBOARD UI -->
+    <div id="dashboard-ui" class="container-fluid p-4 d-none">
+        <header class="d-flex justify-content-between align-items-center mb-4 border-bottom border-success pb-2">
+            <div>
+                <h1 class="orbitron glow-text mb-0">V.O.L.T. <span class="fs-4 text-muted">PLANT LIFE SUPPORT</span></h1>
+                <small class="text-success mono">SESSION: ACTIVE // BIO-SYNC: 100%</small>
+            </div>
+            <div class="system-time mono text-end">
+                <div id="current-time">00:00:00</div>
+                <div class="text-success" style="font-size: 0.7rem;">STATUS: NOMINAL</div>
+            </div>
+        </header>
+
+        <div class="row g-4">
+            <!-- Piston Column 1: Hydration -->
+            <div class="col-md-3">
+                <div class="mech-card">
+                    <div class="card-header-mech">HYDRATION (H2O)</div>
+                    <div class="piston-container mt-4">
+                        <div class="piston-sleeve">
+                            <div class="piston-fluid h2o-fluid" id="water-level" style="height: 65%;"></div>
+                            <div class="piston-head" id="water-piston" style="bottom: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-center mono">
+                        <span id="water-val" class="fs-3 text-info">65</span>%
+                    </div>
+                    <div class="gear-spinner small-gear"></div>
+                </div>
+            </div>
+
+            <!-- Dial Column 2: Photosynthesis -->
+            <div class="col-md-3">
+                <div class="mech-card">
+                    <div class="card-header-mech">LUMINOSITY (PAR)</div>
+                    <div class="dial-container mt-4">
+                        <div class="dial">
+                            <div class="dial-needle" id="light-needle" style="transform: rotate(45deg);"></div>
+                            <div class="dial-center"></div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-center mono">
+                        <span id="light-val" class="fs-3 text-warning">820</span> <small>µmol</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Piston Column 3: Soil Nutrition -->
+            <div class="col-md-3">
+                <div class="mech-card">
+                    <div class="card-header-mech">SOIL pH / NPK</div>
+                    <div class="piston-container mt-4">
+                        <div class="piston-sleeve">
+                            <div class="piston-fluid nutrient-fluid" id="ph-level" style="height: 40%;"></div>
+                            <div class="piston-head" id="ph-piston" style="bottom: 40%;"></div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-center mono">
+                        <span id="ph-val" class="fs-3 text-success">6.8</span> pH
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status & Logs Column 4 -->
+            <div class="col-md-3">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="mech-card p-2">
+                            <div class="card-header-mech small">ATMOSPHERE</div>
+                            <div class="d-flex justify-content-around mt-2 mono">
+                                <div class="text-center">
+                                    <div class="text-muted">TEMP</div>
+                                    <div class="fs-5" id="temp-val">24°C</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-muted">HUMID</div>
+                                    <div class="fs-5" id="humid-val">55%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="mech-card console-card">
+                            <div class="card-header-mech small">SYSTEM LOGS</div>
+                            <div class="terminal-output p-2 mono small" id="terminal-log">
+                                <div>> [SYSTEM] INITIALIZED...</div>
+                                <div>> [BIO] ROOT NETWORK CONNECTED...</div>
+                                <div>> [SENSOR] H2O LEVELS NOMINAL...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Gears -->
+        <div class="footer-gears">
+            <div class="gear gear-large"></div>
+            <div class="gear gear-medium"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
